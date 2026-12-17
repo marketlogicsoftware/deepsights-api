@@ -117,7 +117,7 @@ class AnswerV2Resource(APIResource):
         response = self.api.get(f"end-user-gateway-service/answers-v2/{answer_id}")
 
         if response.get("permission_validation_result") == "RESTRICTED":
-            restricted_data = response.get("restricted_answer_v2", {})
+            restricted_data = response.get("restricted_answer_v2") or {}
             return AnswerV2(
                 **dict(
                     permission_validation=response.get("permission_validation_result"),
@@ -134,10 +134,13 @@ class AnswerV2Resource(APIResource):
                     news_suggestions=[],
                 )
             )
-        answer_data = response.get("answer_v2", {})
-        minion_job = answer_data.get("minion_job", {})
-        context = answer_data.get("context", {})
-        summary = context.get("summary", {})
+        # The API sends explicit nulls (e.g. "summary": null for a
+        # FINISHED_WITH_BUSINESS_ERROR answer without evidence), so a .get()
+        # default alone is not enough.
+        answer_data = response.get("answer_v2") or {}
+        minion_job = answer_data.get("minion_job") or {}
+        context = answer_data.get("context") or {}
+        summary = context.get("summary") or {}
 
         return AnswerV2(
             **{
