@@ -2,6 +2,11 @@
 
 <!--next-version-placeholder-->
 
+## v1.9.1 (17-Dec-2026)
+
+- Fix `answersV2.get()` raising `AttributeError: 'NoneType' object has no attribute 'get'` for answers that finish as `FINISHED_WITH_BUSINESS_ERROR` (no evidence found), where the API returns `"summary": null`. Such answers now load with `answer` and `watchouts` set to `None`.
+- Treat null `answer_v2`, `minion_job`, `context` and restricted payloads in `answersV2.get()`, and null `desk_research`, `minion_job`, `context` and restricted payloads in `reports.get()`, like missing keys instead of crashing.
+
 ## v1.9.0 (14-Sep-2026)
 
 - Content store searches (news and secondary reports) now use a 30 second request timeout instead of the 15 second default, and are no longer retried when they time out; connection errors and retriable status codes are still retried.

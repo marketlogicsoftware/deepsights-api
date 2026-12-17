@@ -122,7 +122,7 @@ class ReportResource(APIResource):
         if response.get("permission_validation_result") == "DELETED_CONTENT":
             return None
         if response.get("permission_validation_result") == "RESTRICTED":
-            restricted_data = response.get("restricted_desk_research", {})
+            restricted_data = response.get("restricted_desk_research") or {}
             return Report(
                 **{
                     "permission_validation": response.get("permission_validation_result"),
@@ -136,9 +136,9 @@ class ReportResource(APIResource):
                     "news_sources": [],
                 }
             )
-        desk_research = response.get("desk_research", {})
-        minion_job = desk_research.get("minion_job", {})
-        context = desk_research.get("context", {})
+        desk_research = response.get("desk_research") or {}
+        minion_job = desk_research.get("minion_job") or {}
+        context = desk_research.get("context") or {}
 
         return Report(
             **{
